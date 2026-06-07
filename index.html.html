@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>席ゆずります</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #1a1a2e;
+      --accent: #e94560;
+      --text: #ffffff;
+      --soft: rgba(255,255,255,0.08);
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 待機画面 */
+    #standby {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      width: 100%;
+      height: 100%;
+      padding: 40px;
+      transition: opacity 0.3s;
+    }
+
+    .title {
+      font-size: 14px;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    .big-btn {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 60px rgba(233,69,96,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .big-btn:active {
+      transform: scale(0.93);
+      box-shadow: 0 0 30px rgba(233,69,96,0.3);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 60px rgba(233,69,96,0.4); }
+      50% { box-shadow: 0 0 90px rgba(233,69,96,0.7); }
+    }
+
+    .btn-icon { font-size: 52px; line-height: 1; }
+    .btn-label { font-size: 18px; font-weight: 900; letter-spacing: 2px; }
+
+    .hint {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* 表示画面 */
+    #display {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 40px;
+      gap: 32px;
+    }
+
+    #display.active {
+      display: flex;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .display-icon {
+      font-size: 80px;
+      animation: bounce 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    .display-main {
+      font-size: clamp(36px, 10vw, 64px);
+      font-weight: 900;
+      color: #1a1a2e;
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 2px;
+    }
+
+    .display-sub {
+      font-size: clamp(16px, 4vw, 22px);
+      color: #555;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .back-btn {
+      margin-top: 16px;
+      padding: 14px 40px;
+      border-radius: 999px;
+      border: 2px solid #1a1a2e;
+      background: transparent;
+      color: #1a1a2e;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .back-btn:active {
+      background: #1a1a2e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 待機画面 -->
+  <div id="standby">
+    <p class="title">Seat Offer App</p>
+    <button class="big-btn" onclick="showDisplay()">
+      <span class="btn-icon">🙋</span>
+      <span class="btn-label">タップ</span>
+    </button>
+    <p class="hint">ボタンを押して<br>相手に画面を見せてください</p>
+  </div>
+
+  <!-- 表示画面 -->
+  <div id="display">
+    <div class="display-icon">🙇</div>
+    <p class="display-main">席を<br>ゆずります</p>
+    <p class="display-sub">どうぞお使いください。<br>遠慮なく！</p>
+    <button class="back-btn" onclick="hideDisplay()">もどる</button>
+  </div>
+
+  <script>
+    function showDisplay() {
+      document.getElementById('standby').style.display = 'none';
+      const d = document.getElementById('display');
+      d.classList.add('active');
+      // 画面の明るさを最大に（対応ブラウザのみ）
+      if (screen.orientation) {
+        try { screen.orientation.lock('portrait'); } catch(e) {}
+      }
+    }
+
+    function hideDisplay() {
+      document.getElementById('display').classList.remove('active');
+      document.getElementById('display').style.display = '';
+      document.getElementById('standby').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
